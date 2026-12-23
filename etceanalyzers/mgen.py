@@ -30,7 +30,6 @@
 # POSSIBILITY OF SUCH DAMAGE.
 #
 
-from __future__ import absolute_import, division, print_function
 import logging
 import math
 import re
@@ -309,7 +308,7 @@ class Mgen(Analyzer):
 
         rx['occurrence'] = 1
 
-        rx['occurrence'] = rx.groupby(['txid', 'flow', 'sequence']).cumsum().occurrence
+        rx['occurrence'] = rx.groupby(['txid', 'flow', 'sequence']).occurrence.cumsum()
 
         return (rxflows, rx, tx)
 
